@@ -51,7 +51,10 @@ h1,h2,h3{text-wrap:balance}
 <style>
 html{scroll-behavior:smooth}
 section[id],#top{scroll-margin-top:64px}
-.menubar{position:sticky;top:0;z-index:50;background:rgba(10,52,40,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(180,220,203,.18)}
+.menubar{position:sticky;top:0;z-index:50;height:57px;background:transparent;border-bottom:1px solid transparent;transition:background .25s,border-color .25s,box-shadow .25s}
+.menubar.scrolled{background:rgba(10,52,40,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:rgba(180,220,203,.18);box-shadow:0 8px 24px -16px rgba(0,0,0,.6)}
+.menubar~.hero{margin-top:-57px}
+.menubar~.hero .hero-in{padding-top:113px}
 .menubar-in{max-width:820px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .menubar .brand{font:600 18px/1 var(--display);color:var(--hero-ink);text-decoration:none;white-space:nowrap}
 .menubar ul{display:flex;gap:4px;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
@@ -73,6 +76,9 @@ section[id],#top{scroll-margin-top:64px}
 </nav>
 <script>
 (function(){
+  var bar=document.currentScript.previousElementSibling;
+  function onScroll(){bar.classList.toggle('scrolled',window.scrollY>8)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   var links=[].slice.call(document.querySelectorAll('.menubar ul a'));
   if(!('IntersectionObserver' in window))return;
   var obs=new IntersectionObserver(function(es){
