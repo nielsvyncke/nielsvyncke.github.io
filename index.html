@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Niels Vyncke</title>
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -16,10 +19,18 @@
   --accent:#0f6b43; --accent-soft:#e1f2e8; --tile:#eaf4ee;
   --display:'Newsreader',Georgia,serif; --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
   color-scheme:light;
+  --dots:rgba(15,107,67,.09); --num:var(--hero); --shadow:rgba(16,38,28,.55);
+}
+:root[data-theme="dark"]{
+  --hero:#0c3a2d;
+  --bg:#0a1511; --surface:#10201a; --ink:#e2eee7; --muted:#93ab9e; --line:#22382e;
+  --accent:#5fd497; --accent-soft:#173b2b; --tile:#14281f;
+  --dots:rgba(95,212,151,.07); --num:#8ff0bb; --shadow:rgba(0,0,0,.7);
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg) radial-gradient(rgba(15,107,67,.09) 1px,transparent 1.2px) 0 0/22px 22px;color:var(--ink);font:400 16px/1.6 var(--body)}
+body{margin:0;transition:background-color .3s,color .3s;background:var(--bg) radial-gradient(var(--dots) 1px,transparent 1.2px) 0 0/22px 22px;color:var(--ink);font:400 16px/1.6 var(--body)}
 a{color:var(--accent)}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 h1,h2,h3{text-wrap:balance}
@@ -65,16 +76,29 @@ section[id],#top{scroll-margin-top:64px}
 .menubar ul a:hover{color:var(--hero-ink);background:rgba(255,255,255,.08)}
 .menubar ul a[aria-current="true"]{color:var(--glow);background:rgba(75,224,143,.12)}
 .menubar a:focus-visible{outline-color:var(--glow)}
+.menubar-end{display:flex;align-items:center;gap:6px;min-width:0}
+.theme-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid rgba(180,220,203,.3);border-radius:8px;background:transparent;color:var(--hero-muted);cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.theme-toggle:hover{color:var(--glow);border-color:var(--glow);background:rgba(75,224,143,.08)}
+.theme-toggle:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .moon,:root[data-theme="dark"] .theme-toggle .sun{display:none}
+:root[data-theme="dark"] .theme-toggle .moon{display:block}
 @media (max-width:520px){.menubar .brand{display:none}.menubar-in{justify-content:center}.menubar ul a{padding:8px 9px;font-size:12px}}
 </style>
 <nav class="menubar" aria-label="Sections">
   <div class="menubar-in">
     <a class="brand" href="#top">Niels Vyncke</a>
-    <ul>
-      <li><a href="#intro">About</a></li>
-      <li><a href="#featured">Featured work</a></li>
-      <li><a href="#publications">Publications</a></li>
-    </ul>
+    <div class="menubar-end">
+      <ul>
+        <li><a href="#intro">About</a></li>
+        <li><a href="#featured">Featured work</a></li>
+        <li><a href="#publications">Publications</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
   </div>
 </nav>
 <script>
@@ -82,6 +106,14 @@ section[id],#top{scroll-margin-top:64px}
   var bar=document.currentScript.previousElementSibling;
   function onScroll(){bar.classList.toggle('scrolled',window.scrollY>8)}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var btn=bar.querySelector('.theme-toggle'),root=document.documentElement;
+  function label(){btn.setAttribute('aria-label',root.getAttribute('data-theme')==='dark'?'Switch to light theme':'Switch to dark theme')}
+  label();
+  btn.addEventListener('click',function(){
+    var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',t);label();
+    try{localStorage.setItem('theme',t)}catch(e){}
+  });
   var links=[].slice.call(document.querySelectorAll('.menubar ul a'));
   if(!('IntersectionObserver' in window))return;
   var obs=new IntersectionObserver(function(es){
@@ -144,7 +176,7 @@ section[id],#top{scroll-margin-top:64px}
 </section>
 
 <style>
-.feature{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 40px -28px rgba(16,38,28,.55);overflow:hidden}
+.feature{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 40px -28px var(--shadow);overflow:hidden}
 .feature::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--glow),var(--gold),var(--accent));background-size:200% 100%;animation:flow 6s linear infinite}
 @keyframes flow{to{background-position:200% 0}}
 .tag{align-self:flex-start;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hero-ink);background:var(--hero);padding:6px 10px;border-radius:999px}
@@ -162,7 +194,7 @@ section[id],#top{scroll-margin-top:64px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0 0;padding:0;list-style:none}
 .stats li{background:var(--tile);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;transition:transform .15s}
 .stats li:hover{transform:translateY(-2px)}
-.stats .n{font:600 34px/1 var(--display);color:var(--hero);font-variant-numeric:tabular-nums}
+.stats .n{font:600 34px/1 var(--display);color:var(--num);font-variant-numeric:tabular-nums}
 .stats .n small{font:400 15px/1 var(--mono);color:var(--muted)}
 .stats .d{font-weight:600;color:var(--accent)}
 .stats .c{font-size:13.5px;color:var(--muted);line-height:1.4}
@@ -201,7 +233,7 @@ section[id],#top{scroll-margin-top:64px}
 .pubs li{position:relative;padding:0 0 14px 30px}
 .pubs li::before{content:"";position:absolute;left:0;top:22px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);transition:background .2s,box-shadow .2s}
 .pubs .card{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid transparent;border-radius:10px;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
-.pubs li:hover .card{background:var(--surface);border-color:var(--line);box-shadow:0 10px 24px -18px rgba(16,38,28,.5);transform:translateX(4px)}
+.pubs li:hover .card{background:var(--surface);border-color:var(--line);box-shadow:0 10px 24px -18px var(--shadow);transform:translateX(4px)}
 .pubs li:hover::before{background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
 .pubs .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pubs .venue{font:500 11.5px/1 var(--mono);letter-spacing:.04em;color:var(--hero-ink);background:var(--hero);padding:5px 8px;border-radius:4px}
