@@ -296,27 +296,23 @@ section[id],#top{scroll-margin-top:64px}
 </section>
 
 <style>
-.bg-cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px 48px;align-items:start}
+.bg-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 40px;align-items:start}
 @media (max-width:760px){.bg-cols{grid-template-columns:1fr}}
 .caps{font:600 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.bg-side .caps+*{margin-bottom:34px}
 .entries{list-style:none;margin:0;padding:0}
-.entries>li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 18px;padding:18px 0;border-bottom:1px solid var(--line)}
-.entries .period{margin:0;font:500 13px/1.7 var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.entries>li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.entries .period{margin:0;font:500 13px/1.4 var(--mono);color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
 .entries .what{margin:0;font-weight:600;line-height:1.4;color:var(--ink)}
 .entries .place{display:block;font-weight:400;font-size:16px;color:var(--muted)}
 .entries .detail{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
 .entries .detail a{color:inherit}
 .entries .detail a:hover{color:var(--accent)}
-.interests{list-style:none;margin:0;padding:0}
-.interests li{padding:11px 0;border-bottom:1px solid var(--line)}
-@media (max-width:480px){.entries>li{grid-template-columns:1fr}}
 </style>
 <section id="background" aria-labelledby="bg-h">
   <h2 class="label" id="bg-h">Background</h2>
   <div class="bg-cols">
-    <div class="bg-main">
-      <h3 class="caps">Positions and education</h3>
+    <div>
+      <h3 class="caps">Research</h3>
       <ol class="entries">
         <li>
           <p class="period">2024 – present</p>
@@ -332,6 +328,11 @@ section[id],#top{scroll-margin-top:64px}
           <p class="detail"><a href="https://telin.ugent.be/">Department of Telecommunications and Information Processing (TELIN)</a>.</p>
           </div>
         </li>
+      </ol>
+    </div>
+    <div>
+      <h3 class="caps">Education</h3>
+      <ol class="entries">
         <li>
           <p class="period">2021 – 2023</p>
           <div>
@@ -346,16 +347,6 @@ section[id],#top{scroll-margin-top:64px}
           </div>
         </li>
       </ol>
-    </div>
-    <div class="bg-side">
-      <h3 class="caps">Research interests</h3>
-      <ul class="interests">
-        <li>Multimodal Image Analysis</li>
-        <li>Learning with Missing Modalities</li>
-        <li>Neural Fields for Medical Image Segmentation</li>
-        <li>Medical Image Analysis</li>
-        <li>Electron Microscopy and Structure Retrieval</li>
-      </ul>
     </div>
   </div>
 </section>
