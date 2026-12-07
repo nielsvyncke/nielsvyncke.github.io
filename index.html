@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Niels Vyncke</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0e4636">
 <script>
 (function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
 </script>
@@ -83,7 +85,8 @@ section[id],#top{scroll-margin-top:64px}
 .theme-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .theme-toggle .moon,:root[data-theme="dark"] .theme-toggle .sun{display:none}
 :root[data-theme="dark"] .theme-toggle .moon{display:block}
-@media (max-width:520px){.menubar .brand{display:none}.menubar-in{justify-content:center}.menubar ul a{padding:8px 9px;font-size:12px}}
+@media (max-width:760px){.menubar .brand{display:none}.menubar-in{justify-content:center}}
+@media (max-width:520px){.menubar ul a{padding:8px 7px;font-size:11.5px;letter-spacing:.04em}.menubar .hide-sm{display:none}}
 </style>
 <nav class="menubar" aria-label="Sections">
   <div class="menubar-in">
@@ -91,8 +94,9 @@ section[id],#top{scroll-margin-top:64px}
     <div class="menubar-end">
       <ul>
         <li><a href="#intro">About</a></li>
-        <li><a href="#featured">Featured work</a></li>
+        <li><a href="#featured"><span class="hide-sm">Featured </span>work</a></li>
         <li><a href="#publications">Publications</a></li>
+        <li><a href="#background">Background</a></li>
       </ul>
       <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -292,11 +296,90 @@ section[id],#top{scroll-margin-top:64px}
 </section>
 
 <style>
+.bg-cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px 48px;align-items:start}
+@media (max-width:760px){.bg-cols{grid-template-columns:1fr}}
+.caps{font:600 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.bg-side .caps+*{margin-bottom:34px}
+.entries{list-style:none;margin:0;padding:0}
+.entries>li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.entries .period{margin:0;font:500 13px/1.7 var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.entries .what{margin:0;font-weight:600;line-height:1.4;color:var(--ink)}
+.entries .place{display:block;font-weight:400;font-size:16px;color:var(--muted)}
+.entries .detail{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.entries .detail a{color:inherit}
+.entries .detail a:hover{color:var(--accent)}
+.interests{list-style:none;margin:0;padding:0}
+.interests li{padding:11px 0;border-bottom:1px solid var(--line)}
+@media (max-width:480px){.entries>li{grid-template-columns:1fr}}
+</style>
+<section id="background" aria-labelledby="bg-h">
+  <h2 class="label" id="bg-h">Background</h2>
+  <div class="bg-cols">
+    <div class="bg-main">
+      <h3 class="caps">Positions and education</h3>
+      <ol class="entries">
+        <li>
+          <p class="period">2024 – present</p>
+          <div>
+            <p class="what">PhD Researcher <span class="place">Ghent University</span></p>
+          <p class="detail"><a href="https://gaim.ugent.be/">Group for Artificial Intelligence and Sparse Modelling (GAIM)</a>, <a href="https://telin.ugent.be/">Department of Telecommunications and Information Processing (TELIN)</a>. Supervised by Prof. Aleksandra Pižurica.</p>
+          </div>
+        </li>
+        <li>
+          <p class="period">2023 – 2024</p>
+          <div>
+            <p class="what">Scientific Researcher <span class="place">Ghent University</span></p>
+          <p class="detail"><a href="https://telin.ugent.be/">Department of Telecommunications and Information Processing (TELIN)</a>.</p>
+          </div>
+        </li>
+        <li>
+          <p class="period">2021 – 2023</p>
+          <div>
+            <p class="what">MSc in Computer Science Engineering <span class="place">Ghent University</span></p>
+          <p class="detail">Major in Artificial Intelligence. Magna cum laude.</p>
+          </div>
+        </li>
+        <li>
+          <p class="period">2018 – 2021</p>
+          <div>
+            <p class="what">BSc in Computer Science Engineering <span class="place">Ghent University</span></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div class="bg-side">
+      <h3 class="caps">Research interests</h3>
+      <ul class="interests">
+        <li>Multimodal Image Analysis</li>
+        <li>Learning with Missing Modalities</li>
+        <li>Neural Fields for Medical Image Segmentation</li>
+        <li>Medical Image Analysis</li>
+        <li>Electron Microscopy and Structure Retrieval</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
 .foot{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px;margin:0;display:flex;flex-direction:column;gap:6px}
 .foot p{margin:0}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;font:400 13px/1.4 var(--mono)}
+.foot-row a{color:var(--muted);text-decoration:none}
+.foot-row a:hover{color:var(--accent)}
 </style>
 <footer class="foot">
-  <p>Full list and citation counts on <a href="https://scholar.google.com/citations?user=5H_TeA0AAAAJ&amp;hl=en">Google Scholar</a>.</p>
+  <div class="foot-row">
+    <p>&copy; <span id="yr">2026</span> Niels Vyncke<span id="upd"></span></p>
+    <p><a href="#top">Back to top &uarr;</a></p>
+  </div>
+  <script>
+  (function(){
+    var d=new Date(document.lastModified);
+    if(isNaN(d))return;
+    document.getElementById('yr').textContent=d.getFullYear();
+    document.getElementById('upd').textContent=' · Updated '+d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  })();
+  </script>
 </footer>
 </main>
 

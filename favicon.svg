@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="g" cx="80%" cy="0%" r="120%">
+      <stop offset="0" stop-color="#1a6a52"/>
+      <stop offset=".7" stop-color="#0e4636"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#4be08f" stroke-opacity=".55" stroke-width="2"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="30" font-weight="700" fill="#eef9f2" letter-spacing="-1">NV</text>
+</svg>
